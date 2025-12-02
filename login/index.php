@@ -1,10 +1,16 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Loteria Eletronica | Log in</title>
+    <!-- sweetalert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
@@ -16,8 +22,29 @@
     <link rel="stylesheet" href="../public/templates/AdminLTE/dist/css/adminlte.min.css">
 </head>
 
+
+
+
 <body class="hold-transition login-page">
+
     <div class="login-box">
+        <?php
+        session_start();
+        if (isset($_SESSION["mensaje"])) {
+            $respuesta = $_SESSION["mensaje"]; ?>
+            <script>
+                Swal.fire({
+                    position: "top-end",
+                    title: "<?php echo $respuesta ?>",
+                    icon: "error",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            </script>
+
+        <?php
+        }
+        ?>
         <div class="login-logo">
             <p><b>Loteria</b> Electronica</p>
         </div>
@@ -55,11 +82,11 @@
 
                 <div class="my-2  d-flex justify-content-between">
                     <p class="mb">
-                    <a href="forgot-password.html">Olvide mi contraseña</a>
-                </p>
-                <p class="mb-0">
-                    <a href="register.html" class="text-center">Registrarme</a>
-                </p>
+                        <a href="forgot-password.html">Olvide mi contraseña</a>
+                    </p>
+                    <p class="mb-0">
+                        <a href="../register" class="text-center">Registrarme</a>
+                    </p>
                 </div>
             </div>
             <!-- /.login-card-body -->
@@ -74,5 +101,7 @@
     <!-- AdminLTE App -->
     <script src="../public/templates/AdminLTE/dist/js/adminlte.min.js"></script>
 </body>
+
+
 
 </html>

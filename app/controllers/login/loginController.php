@@ -1,32 +1,38 @@
 <?php
+session_start();
 
-include_once ("../../config.php");
+include_once("../../config.php");
 
-$login = isset($_POST["email"]) ? $_POST["email"] : "";
-$password = isset($_POST["password"]) ? $_POST["password"] : "";
+// 1. Recibimos los datos
+$email = $_POST["email"];
+$password = $_POST["password"]; 
 
-$sql = "SELECT userName, email , userPassword FROM users WHERE email= ? OR userName= ?";
+// 2. Preparamos la consulta con marcadores (:email) para seguridad real
+// NOTA: Es mejor buscar solo por email y luego verificar la contraseña en PHP
+$sql = "SELECT * FROM users WHERE email = :email AND userPassword = :password";
 
-$stmt = mysqli_prepare($con , $sql);
+$query = $pdo->prepare($sql);
 
-mysqli_stmt_bind_param($stmt, "ss" , $login , $login);
+// 3. Ejecutamos pasando los valores reales
+$query->execute([
+    ':email' => $email,
+    ':password' => $password
+]);
 
-mysqli_stmt_execute($stmt);
+// 4. Obtenemos el resultado (fetch en lugar de fetchAll porque solo buscas 1)
+$usuario = $query->fetch(PDO::FETCH_ASSOC);
 
-$resultado = mysqli_stmt_get_result($stmt);
-
-$usuario = mysqli_fetch_assoc($resultado);
-
-// echo json_encode($usuario);
-
-if($usuario){
-    if($password == $usuario["userPassword"]){
-
-        echo "correcto";
-        session_start();
-        $_SESSION["usuario"] = $usuario["userName"];
-        header("Location:".$URL."index.php");
-    }else{
-        echo "incorrecto culoos";
-    }
+if ($usuario) {
+    // Si $usuario tiene datos, significa que el login fue exitoso
+    $_SESSION["userName"] = $usuario["userName"];
+    // Mensaje opcional de éxito
+    // $_SESSION["mensaje"] = "Bienvenido " . $usuario["userName"];
+    header("Location: " . $URL . "index.php");
+    exit();
+} else {
+    // Si $usuario es false, no se encontró nadie con ese email Y password
+    $_SESSION["mensaje"] = "Datos incorrectos";
+    header("Location: " . $URL . "login"); // Asegúrate de que la ruta sea correcta
+    exit();
 }
+?>
