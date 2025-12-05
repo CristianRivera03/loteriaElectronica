@@ -86,6 +86,16 @@
             </li>
 
 
+            <li class="nav-item">
+              <a href="<?php echo $URL ?>buy" class="nav-link btn-primary text-white">
+                <i class="far fa-credit-card"></i>
+                <p>
+                  Comprar
+                </p>
+              </a>
+            </li>
+
+
 
             <li class="nav-item menu">
               <a href="#" class="nav-link active">
