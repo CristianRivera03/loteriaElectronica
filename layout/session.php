@@ -1,6 +1,7 @@
 <?php
 
-include(__DIR__ . '/../app/config.php');session_start();
+include(__DIR__ . '/../app/config.php');
+session_start();
 if (isset($_SESSION["userName"])) {
   // echo "si existe sesion";
   $name_sesion = $_SESSION["userName"];
@@ -10,6 +11,7 @@ if (isset($_SESSION["userName"])) {
   $usuarios = $query->fetchAll(PDO::FETCH_ASSOC);
   foreach ($usuarios as $usuario) {
     $nombre_sesion = $usuario["fullName"];
+    $balance_sesion = $usuario["balance"];
   }
 } else {
   header("Location:" . $URL . "login");

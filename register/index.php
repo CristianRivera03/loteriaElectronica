@@ -30,9 +30,9 @@
         <!-- /.login-logo -->
         <div class="card">
             <div class="card-body login-card-body">
-                <p class="login-box-msg">Ingresa tus datos</p>
+                <p class="login-box-msg">Ingresa tus datos con cuidado</p>
 
-                <form action="../app/controllers/login/loginController.php" method="post">
+                <form action="../app/controllers/users/crearUsuarios.php" method="post">
 
                     <div class="input-group mb-3">
                         <input name="fullName" type="text" class="form-control" placeholder="Ingresa tu nombre">
@@ -63,6 +63,8 @@
                         </div>
                     </div>
 
+                    <hr>
+
                     <div class="input-group mb-3">
                         <input name="password" type="password" class="form-control" placeholder="Ingresa tu contraseña">
                         <div class="input-group-append">
@@ -74,7 +76,7 @@
 
 
                     <div class="input-group mb-3">
-                        <input name="password" type="password" class="form-control" placeholder="Reescribe tu contraseña">
+                        <input name="password-repeat" type="password" class="form-control" placeholder="Reescribe tu contraseña">
                         <div class="input-group-append">
                             <div class="input-group-text">
                                 <span class="fas fa-lock"></span>
@@ -86,7 +88,7 @@
                     <div class="row">
                         <!-- /.col -->
                         <div class="col">
-                            <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+                            <button type="submit" class="btn btn-primary btn-block">Crear usuario</button>
                         </div>
                         <!-- /.col -->
                     </div>
